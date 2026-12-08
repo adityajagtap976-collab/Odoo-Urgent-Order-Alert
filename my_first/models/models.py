@@ -1,19 +1,20 @@
-# -*- coding: utf-8 -*-
-
-# from odoo import models, fields, api
+from odoo import fields, models
 
 
-# class my_first(models.Model):
-#     _name = 'my_first.my_first'
-#     _description = 'my_first.my_first'
+class SaleOrder(models.Model):
+    _inherit = "sale.order"
 
-#     name = fields.Char()
-#     value = fields.Integer()
-#     value2 = fields.Float(compute="_value_pc", store=True)
-#     description = fields.Text()
-#
-#     @api.depends('value')
-#     def _value_pc(self):
-#         for record in self:
-#             record.value2 = float(record.value) / 100
+    is_urgent = fields.Boolean(string="Urgent")
 
+    def action_mark_urgent(self):
+        for order in self:
+            order.is_urgent = True
+
+
+class MyFirst(models.Model):
+    _name = "my_first.my_first"
+    _description = "My First"
+
+    name = fields.Char()
+    value = fields.Integer(default=0)
+    value2 = fields.Integer(default=0)

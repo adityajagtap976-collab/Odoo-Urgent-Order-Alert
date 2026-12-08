@@ -1,0 +1,16 @@
+<odoo>
+  <record id="view_order_form_inherit_urgent" model="ir.ui.view">
+    <field name="name">sale.order.form.inherit.urgent</field>
+    <field name="model">sale.order</field>
+    <field name="inherit_id" ref="sale.view_order_form"/>
+    <field name="arch" type="xml">
+      <field name="partner_id" position="after">
+        <field name="is_urgent"/>
+      </field>
+      <xpath expr="//header" position="inside">
+        <button name="action_mark_urgent" type="object"
+                string="Mark Urgent" invisible="is_urgent"/>
+      </xpath>
+    </field>
+  </record>
+</odoo>
