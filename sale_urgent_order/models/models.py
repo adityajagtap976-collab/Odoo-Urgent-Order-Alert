@@ -1,3 +1,5 @@
+from typing import Any, cast
+
 from odoo import _, api, fields, models
 from odoo.exceptions import UserError
 
@@ -12,7 +14,9 @@ class SaleOrder(models.Model):
 
     def write(self, vals):
         if "is_urgent" in vals and not vals["is_urgent"]:
-            is_manager = self.env.user.has_group("sales_team.group_sale_manager")
+            is_manager = cast(Any, self.env.user).has_group(
+                "sales_team.group_sale_manager"
+            )
             if not is_manager and any(order.is_urgent for order in self):
                 raise UserError(_("Only Sales Managers can remove the Urgent flag."))
 
@@ -38,6 +42,8 @@ class SaleOrder(models.Model):
         return orders
 
     def _send_urgent_email(self):
-        template = self.env.ref("sale_urgent_order.email_template_urgent_order")
+        template = cast(
+            Any, self.env.ref("sale_urgent_order.email_template_urgent_order")
+        )
         for order in self:
             template.send_mail(order.id)
