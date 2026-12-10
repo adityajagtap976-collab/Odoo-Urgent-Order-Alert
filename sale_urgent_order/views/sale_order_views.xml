@@ -13,4 +13,32 @@
       </xpath>
     </field>
   </record>
+
+    <record id="view_quotation_list_inherit_urgent" model="ir.ui.view">
+    <field name="name">sale.order.quotation.list.inherit.urgent</field>
+    <field name="model">sale.order</field>
+    <field name="inherit_id" ref="sale.view_quotation_tree"/>
+    <field name="arch" type="xml">
+      <xpath expr="//list" position="attributes">
+        <attribute name="decoration-danger">is_urgent</attribute>
+      </xpath>
+      <xpath expr="//list" position="inside">
+        <field name="is_urgent" column_invisible="True"/>
+      </xpath>
+    </field>
+  </record>
+
+  <record id="view_order_list_inherit_urgent" model="ir.ui.view">
+    <field name="name">sale.order.list.inherit.urgent</field>
+    <field name="model">sale.order</field>
+    <field name="inherit_id" ref="sale.view_order_tree"/>
+    <field name="arch" type="xml">
+      <xpath expr="//list" position="attributes">
+        <attribute name="decoration-danger">is_urgent</attribute>
+      </xpath>
+      <xpath expr="//list" position="inside">
+        <field name="is_urgent" column_invisible="True"/>
+      </xpath>
+    </field>
+  </record>
 </odoo>
