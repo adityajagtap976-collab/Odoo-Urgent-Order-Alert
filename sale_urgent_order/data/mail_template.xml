@@ -1,0 +1,11 @@
+<odoo>
+  <record id="email_template_urgent_order" model="mail.template">
+    <field name="name">Urgent Order Notification</field>
+    <field name="model_id" ref="sale.model_sale_order"/>
+    <field name="subject">URGENT: Order {{ object.name }}</field>
+    <field name="email_to">warehouse@example.com</field>
+    <field name="body_html" type="html">
+      <p>Order <t t-out="object.name"/> for <t t-out="object.partner_id.name"/> has been marked urgent.</p>
+    </field>
+  </record>
+</odoo>
