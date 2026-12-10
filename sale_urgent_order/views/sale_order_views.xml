@@ -41,4 +41,16 @@
       </xpath>
     </field>
   </record>
+
+    <record id="view_sales_order_filter_inherit_urgent" model="ir.ui.view">
+    <field name="name">sale.order.search.inherit.urgent</field>
+    <field name="model">sale.order</field>
+    <field name="inherit_id" ref="sale.view_sales_order_filter"/>
+    <field name="arch" type="xml">
+      <xpath expr="//search" position="inside">
+        <separator/>
+        <filter string="Urgent" name="urgent" domain="[('is_urgent', '=', True)]"/>
+      </xpath>
+    </field>
+  </record>
 </odoo>
