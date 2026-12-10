@@ -1,4 +1,5 @@
-from odoo import api, fields, models
+from odoo import _, api, fields, models
+from odoo.exceptions import UserError
 
 
 class SaleOrder(models.Model):
@@ -10,8 +11,12 @@ class SaleOrder(models.Model):
         self.write({"is_urgent": True})
 
     def write(self, vals):
-        orders_to_email = []
+        if "is_urgent" in vals and not vals["is_urgent"]:
+            is_manager = self.env.user.has_group("sales_team.group_sale_manager")
+            if not is_manager and any(order.is_urgent for order in self):
+                raise UserError(_("Only Sales Managers can remove the Urgent flag."))
 
+        orders_to_email = []
         if vals.get("is_urgent"):
             for order in self:
                 if not order.is_urgent:
